@@ -1,0 +1,47 @@
+name: Propose a task
+description: Suggest a new task. Starting from a question is enough.
+labels: ["task proposal"]
+body:
+  - type: textarea
+    id: question
+    attributes:
+      label: The question, as a practitioner would ask it
+      placeholder: "Which parcels within 1 km of a school are zoned industrial?"
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Public data it needs
+      description: Name each source and link to it. Inputs must be public and freely licensed.
+    validations:
+      required: true
+  - type: textarea
+    id: answer
+    attributes:
+      label: What the answer looks like
+      description: A file, its columns, and the CRS and units where they matter.
+  - type: textarea
+    id: pitfall
+    attributes:
+      label: Where an agent could go wrong
+      description: Mixed CRSs, unit traps, NoData, a misleading field, steps that must happen in order, and so on.
+  - type: dropdown
+    id: family
+    attributes:
+      label: Family
+      options:
+        - Spatial joining and geocoding
+        - Spatial overlay and suitability
+        - Terrain modeling and hydrology
+        - Spatial pattern analysis
+        - Remote sensing and image analysis
+        - Something else (outside everyday GIS)
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Can you help build it?
+      options:
+        - label: I can write the prompt
+        - label: I can compute ground truth in one engine
+        - label: I can compute a second, independent engine

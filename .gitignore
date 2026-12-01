@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pixi/
+env/.pixi/
+*.log
+.DS_Store
+Thumbs.db

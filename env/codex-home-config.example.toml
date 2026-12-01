@@ -1,0 +1,8 @@
+# Minimal config for an isolated CODEX_HOME used only for benchmark runs (Windows).
+# Without the [windows] section, headless `codex exec` rejected every shell command.
+[windows]
+sandbox = "unelevated"
+
+# Replace with your GISBENCH_HOME runs folder (lower-case drive letter, as Codex stores it).
+[projects.'c:\path\to\gisbench\runs']
+trust_level = "trusted"

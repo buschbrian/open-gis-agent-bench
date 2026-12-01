@@ -1,0 +1,25 @@
+7 ATK LAUNCH SYSTEMS FIRE DEPARTMENT | 5000 SOUTH 8400 WEST, MAGNA UT 84044: NO MATCH (no point with these parsed fields). Near misses ignoring directions: none
+48 CITY OF SOUTH SALT LAKE FIRE DEPARTMENT STATION 43 | 3640 SOUTH WEST TEMPLE, SOUTH SALT LAKE CITY UT 84115: NO MATCH (no point with these parsed fields). Near misses ignoring directions: none
+234 SALT LAKE CITY FIRE DEPARTMENT STATION 12 | 1085 NORTH 4030 WEST, SALT LAKE CITY UT 84116: ZIP 84116 not among matches ['84122']; used any match
+238 SALT LAKE CITY FIRE DEPARTMENT STATION 3 | 2425 SOUTH 900 EAST, SALT LAKE CITY UT 84103: NO MATCH (no point with these parsed fields). Near misses ignoring directions: [('2425 S 900 W', '84119'), ('2425 S 900 W # 1', '84119'), ('2425 S 900 W # 2', '84119'), ('2425 S 900 W # 3', '84119')]
+240 SALT LAKE CITY FIRE DEPARTMENT STATION 5 | 1023 EAST 900 SOUTH, SALT LAKE CITY UT 84102: ZIP 84102 not among matches ['84105']; used any match
+242 SALT LAKE CITY FIRE DEPARTMENT STATION 7 | 274 NORTH 1000 WEST, SALT LAKE CITY UT 84116: NO MATCH (no point with these parsed fields). Near misses ignoring directions: none
+252 SANDY CITY FIRE DEPARTMENT STATION 32 | 9475 SOUTH 2000 EAST (HIGHLAND DRIVE), SANDY UT 84092: NO MATCH (no point with these parsed fields). Near misses ignoring directions: none
+253 SANDY CITY FIRE DEPARTMENT STATION 33 | 11270 SOUTH 2015 EAST, SANDY UT 84092: NO MATCH (no point with these parsed fields). Near misses ignoring directions: none
+254 SANDY CITY FIRE DEPARTMENT STATION 34 | 10765 SOUTH 700 EAST, SANDY UT 84094: ZIP 84094 not among matches ['84070']; used any match
+273 SOUTH JORDAN FIRE DEPARTMENT STATION 62 | 4022 WEST SOUTH JORDAN PARKWAY, SOUTH JORDAN UT 84095: NO MATCH (no point with these parsed fields). Near misses ignoring directions: none
+287 STATE FIRE MARSHAL | 5272 S COLLEGE DR W, MURRAY UT 84123: NO MATCH (no point with these parsed fields). Near misses ignoring directions: [('5272 S COLLEGE DR', '84123'), ('5272 S COLLEGE DR # 100', '84123'), ('5272 S COLLEGE DR # 101', '84123'), ('5272 S COLLEGE DR # 200', '84123')]
+313 UNIFIED FIRE AUTHORITY STATION 102 | 8609 WEST 2700 SOUTH, MAGNA UT 84044: NO MATCH (no point with these parsed fields). Near misses ignoring directions: none
+318 UNIFIED FIRE AUTHORITY STATION 107 | 6305 SOUTH 5600 WEST, WEST JORDAN UT 84081: ZIP 84081 not among matches ['84118']; used any match
+321 UNIFIED FIRE AUTHORITY STATION 110 | 1790 FORT UNION BOULEVARD, SALT LAKE CITY UT 84121: NO MATCH (no point with these parsed fields). Near misses ignoring directions: [('1790 E FORT UNION BLVD', '84121')]
+323 UNIFIED FIRE AUTHORITY STATION 112 | 3612 EAST JUPITER DRIVE, SALT LAKE CITY UT 84124: NO MATCH (no point with these parsed fields). Near misses ignoring directions: none
+324 UNIFIED FIRE AUTHORITY STATION 113 | 9523 EAST BYPASS ROAD, SANDY UT 84092: NO MATCH (no point with these parsed fields). Near misses ignoring directions: none
+326 UNIFIED FIRE AUTHORITY STATION 115 | 8495 WEST 10200 SOUTH, COPPERTON UT 84006: NO MATCH (no point with these parsed fields). Near misses ignoring directions: none
+334 UNIFIED FIRE AUTHORITY STATION 123 | 4850 WEST MOUNT OGDEN PEAK DRIVE, HERRIMAN UT 84096: NO MATCH (no point with these parsed fields). Near misses ignoring directions: none
+335 UNIFIED FIRE AUTHORITY STATION 124 | 12662 SOUTH 1300 WEST, RIVERTON UT 84065: NO MATCH (no point with these parsed fields). Near misses ignoring directions: none
+337 UNIFIED FIRE AUTHORITY STATION 126 | 607 EAST 7200 SOUTH, MIDVALE UT 84047: NO MATCH (no point with these parsed fields). Near misses ignoring directions: none
+367 WEST JORDAN CITY FIRE DEPARTMENT STATION 54 | 9351 SOUTH 5595 WEST, WEST JORDAN UT 84081: NO MATCH (no point with these parsed fields). Near misses ignoring directions: none
+369 WEST VALLEY CITY FIRE DEPARTMENT STATION 71 | 4160 SOUTH 6400 WEST, WEST VALLEY CITY UT 84128: NO MATCH (no point with these parsed fields). Near misses ignoring directions: none
+371 WEST VALLEY CITY FIRE DEPARTMENT STATION 73 | 2834 SOUTH 2700 WEST (CONSTITUTION BLVD), WEST VALLEY CITY UT 84119: NO MATCH (no point with these parsed fields). Near misses ignoring directions: none
+372 WEST VALLEY CITY FIRE DEPARTMENT STATION 74 | 5545 WEST 3100 SOUTH, WEST VALLEY CITY UT 84120: NO MATCH (no point with these parsed fields). Near misses ignoring directions: none
+391 SALT LAKE CITY FIRE DEPARTMENT STATION 14 | 3800 WEST CALIFORNIA AVE, SALT LAKE CITY UT 84104: NO MATCH (no point with these parsed fields). Near misses ignoring directions: none

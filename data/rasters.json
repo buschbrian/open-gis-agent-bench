@@ -1,0 +1,25 @@
+{
+  "dem": {
+    "source": "https://prd-tnm.s3.amazonaws.com/StagedProducts/Elevation/13/TIFF/current/n41w112/USGS_13_n41w112.tif",
+    "projWin_nad83": [
+      -112.0,
+      40.83,
+      -111.45,
+      40.42
+    ]
+  },
+  "sentinel2": {
+    "item": "S2C_T12TVL_20260730T181809_L2A",
+    "base": "https://e84-earth-search-sentinel-data.s3.us-west-2.amazonaws.com/sentinel-2-c1-l2a/12/T/VL/2026/7/S2C_T12TVL_20260730T181809_L2A",
+    "projWin_32612": [
+      420000,
+      4512000,
+      440000,
+      4494000
+    ]
+  },
+  "nlcd": {
+    "2001": "https://www.mrlc.gov/geoserver/mrlc_download/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageId=mrlc_download__NLCD_2001_Land_Cover_L48&format=image/tiff&subset=X(-1362465,-1292205)&subset=Y(2038455,2107215)",
+    "2021": "https://www.mrlc.gov/geoserver/mrlc_download/wcs?service=WCS&version=2.0.1&request=GetCoverage&coverageId=mrlc_download__NLCD_2021_Land_Cover_L48&format=image/tiff&subset=X(-1362465,-1292205)&subset=Y(2038455,2107215)"
+  }
+}

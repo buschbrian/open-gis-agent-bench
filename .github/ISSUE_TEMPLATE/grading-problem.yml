@@ -1,0 +1,23 @@
+name: Grading problem
+description: A reasonable answer fails, or a wrong answer passes.
+labels: ["grading"]
+body:
+  - type: input
+    id: task
+    attributes:
+      label: Task number
+      placeholder: "07"
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: The method you used, what the grader said, and why you think it's wrong.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: How to reproduce
+      description: Commands or a small script, plus the output file if you can attach it.

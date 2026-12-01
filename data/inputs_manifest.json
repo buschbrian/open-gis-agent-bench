@@ -1,0 +1,166 @@
+{
+  "00": {
+    "fire_stations.gpkg": {
+      "bytes": 110592,
+      "sha256": "e1d8044c6f8dd7f906c3d2453e7a4d981ea89b8b2dd7ba4888735bea08f92ff1"
+    },
+    "municipalities.gpkg": {
+      "bytes": 417792,
+      "sha256": "5de95b99ac263638ec4eb05576a6d3ef947deecf39e0323513dad30e21912e88"
+    }
+  },
+  "01": {
+    "address_points.parquet": {
+      "bytes": 18713708,
+      "sha256": "ffbcd6a9836d361ed3e8fb4d65a3b580125e435387a7214ef8b71ec4a8637a0e"
+    },
+    "county.gpkg": {
+      "bytes": 212992,
+      "sha256": "629d5196733de5c3555d716b5bdac8ef0147f9c5ff7e97bc31de64774fac6c8d"
+    },
+    "municipalities.gpkg": {
+      "bytes": 417792,
+      "sha256": "500cb1b034d4737863c458c4b8e82fdce8502280b894a17e18e4cefe8158c827"
+    }
+  },
+  "02": {
+    "address_points.parquet": {
+      "bytes": 16764694,
+      "sha256": "f9811847e925e22dcbd79f395f640b7b4f76a0fea5360944da47171a7ae256f2"
+    },
+    "fire_stations.csv": {
+      "bytes": 6844,
+      "sha256": "1ae06b9bd4cb75f41664764d134afeb8700ce425c290ef7fe48bdff429d820ea"
+    }
+  },
+  "03": {
+    "schools.gpkg": {
+      "bytes": 172032,
+      "sha256": "dd76c14dc8b5d86f30be01a774bd1ed66ceb6614af59ab75bbba89d1ac4ad46d"
+    },
+    "tracts_2020.gpkg": {
+      "bytes": 1388544,
+      "sha256": "e059f6a61cbc7a6bbaafdbe9e409f7504120eadffb664bcbda7cfb5f7b961e2c"
+    }
+  },
+  "04": {
+    "county.gpkg": {
+      "bytes": 212992,
+      "sha256": "1070bc10f27c2c11d165dab7e13c635370267cdb798330cc10b7919345dd8035"
+    },
+    "land_ownership.gpkg": {
+      "bytes": 1220608,
+      "sha256": "840e397a1de343263edd4bacc84722cfbb355ee556980ec87105f791b296f604"
+    }
+  },
+  "05": {
+    "millcreek_boundary.gpkg": {
+      "bytes": 110592,
+      "sha256": "c48f94cd4ecdf0559fe94d06bca9035c7899ccb6c3f3bfd22d3078c19d61d299"
+    },
+    "parcels_lir.gpkg": {
+      "bytes": 10457088,
+      "sha256": "c581d5a4307ad91bee5ad31ad7c68eef58d5722759d6ace2a0cad2e2c499ba33"
+    },
+    "quaternary_faults.geojson": {
+      "bytes": 473832,
+      "sha256": "0aad4e963709b1d0d8bebb153e893c04fec1fbf16d9db6b70a446836ba9b013f"
+    }
+  },
+  "06": {
+    "parks_local.gpkg": {
+      "bytes": 1388544,
+      "sha256": "55ead8bb4609da6077ff38831c7d9695c1c289545075a63bd5faa60549807e5e"
+    },
+    "tracts_2020.gpkg": {
+      "bytes": 1388544,
+      "sha256": "89b52b133e05e8e8a3b53d6123e28e10b737446dc8fa533659b273867a1ba797"
+    }
+  },
+  "07": {
+    "municipalities.gpkg": {
+      "bytes": 155648,
+      "sha256": "990f8eb4bafaefbbb490c7f7da808455cdfa71925024a606920ee8a279dba643"
+    },
+    "USGS_13_n41w112_clip.tif": {
+      "bytes": 79818308,
+      "sha256": "148cab9dcadeafb7e7ea888118962f7d40d4c4caa5e79714b92ee9f252fb6904"
+    }
+  },
+  "08": {
+    "dem_10m_utm12n.tif": {
+      "bytes": 48444681,
+      "sha256": "fb96d11ad00081effc728a3e79237e928bd12030eb4bada7e25acbec071c186f"
+    },
+    "gauge.csv": {
+      "bytes": 110,
+      "sha256": "91b4c537aead0ee979e357dcce58d119e0b79b727e18f47e8be9b12cfd5a2bec"
+    },
+    "streams_nhd.gpkg": {
+      "bytes": 1282048,
+      "sha256": "5e792596d3ccd495bbd2f0a28feaa0a2e56631f6d9293016babbb18b578d3fda"
+    }
+  },
+  "09": {
+    "dem_10m_utm12n.tif": {
+      "bytes": 48444681,
+      "sha256": "fb96d11ad00081effc728a3e79237e928bd12030eb4bada7e25acbec071c186f"
+    }
+  },
+  "10": {
+    "county.gpkg": {
+      "bytes": 212992,
+      "sha256": "e5078de9437bb2591fe4a7e3df54a56ed71ab88bc9145f069f56c963f759cf8a"
+    },
+    "schools.geojson": {
+      "bytes": 134671,
+      "sha256": "7fb54927fdcf3a5617e64159abf4c0a5844d587463433c8bef930162029aac81"
+    }
+  },
+  "11": {
+    "address_points.parquet": {
+      "bytes": 11001008,
+      "sha256": "880f3e08580459e896ce21aa1066287e18c20d357f939c9b5420082381695c02"
+    },
+    "tracts_2020.gpkg": {
+      "bytes": 1388544,
+      "sha256": "ebbd78f20ee6ea61213a22cc8292027028f942666432b4c14546e23b89f97b1f"
+    }
+  },
+  "12": {
+    "millcreek_parks.gpkg": {
+      "bytes": 106496,
+      "sha256": "1facc22371cdcfafd1d8ffc05f47ee57f91dd36d7b580dd8f698da9c61bc6845"
+    },
+    "S2C_12TVL_20260730_B04.tif": {
+      "bytes": 5774633,
+      "sha256": "8a30310d899bc6570198ab3aae7b6f8e7a0af8a7b99790dabb9fed296a65d84f"
+    },
+    "S2C_12TVL_20260730_B08.tif": {
+      "bytes": 5986432,
+      "sha256": "6f460f0861488cc6943b0bd157f99c0c13407745f08ed7c7131ecd1273099a10"
+    },
+    "S2C_12TVL_20260730_SCL.tif": {
+      "bytes": 94405,
+      "sha256": "0bf90bd515d22c14766ec255506239249dba1a9769d0e45f175b4181fc24a564"
+    },
+    "S2C_T12TVL_20260730T181809_L2A.json": {
+      "bytes": 17691,
+      "sha256": "f88f6f2a3d4f89b72eff1fa0b469f5d9935092f0071b0afa3a756ae0ce87034b"
+    }
+  },
+  "13": {
+    "county.gpkg": {
+      "bytes": 212992,
+      "sha256": "b62543f6b4d3db3e03a0c0a01ce2c8c7c85ad60f9abb573da322002a4bb33757"
+    },
+    "nlcd_2001_land_cover.tif": {
+      "bytes": 939014,
+      "sha256": "09c07cada3ba0ae417429e75a2bfbf1debd4352216fb1e872f4f7f62036d8e21"
+    },
+    "nlcd_2021_land_cover.tif": {
+      "bytes": 1027327,
+      "sha256": "f28ce6a8d64fefb09cbc3a7134afcea1fa277a6644f74ea9fd82869217cde095"
+    }
+  }
+}

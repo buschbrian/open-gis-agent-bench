@@ -1,0 +1,27 @@
+[workspace]
+name = "gisagentbench-mini"
+channels = ["conda-forge"]
+platforms = ["win-64"]
+
+[dependencies]
+python = "3.12.*"
+gdal = "*"
+libgdal-arrow-parquet = "*"
+geopandas = "*"
+pyogrio = "*"
+rasterio = "*"
+shapely = "*"
+pyproj = "*"
+numpy = "<2.4"
+scipy = "*"
+pandas = "*"
+pyarrow = "*"
+python-duckdb = "*"
+pysheds = "*"
+whitebox_tools = "*"
+colorama = "*"
+libpysal = "*"
+esda = "*"
+rasterstats = "*"
+exactextract = "*"
+psycopg = "*"

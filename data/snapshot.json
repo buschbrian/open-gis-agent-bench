@@ -1,0 +1,53 @@
+{
+  "snapshot_date": "2026-11-30",
+  "layers": {
+    "county_boundaries": {
+      "rows": 1,
+      "sql": "select * from boundaries.county_boundaries where name = 'SALT LAKE'"
+    },
+    "municipal_boundaries": {
+      "rows": 23,
+      "sql": "select * from boundaries.municipal_boundaries where countynbr = '18'"
+    },
+    "address_points": {
+      "rows": 541141,
+      "sql": "select * from location.address_points where countyid = '49035'"
+    },
+    "fire_stations": {
+      "rows": 74,
+      "sql": "select * from society.fire_stations where county ilike 'salt lake%'"
+    },
+    "schools_prek_to_12": {
+      "rows": 427,
+      "sql": "select s.* from society.schools_prek_to_12 s where ST_Intersects(s.shape, (select shape from boundaries.county_boundaries where name = 'SALT LAKE'))"
+    },
+    "census_tracts_2020": {
+      "rows": 251,
+      "sql": "select * from demographic.census_tracts_2020 where countyfp20 = '035'"
+    },
+    "land_ownership": {
+      "rows": 357,
+      "sql": "select l.* from cadastre.land_ownership l where ST_Intersects(l.shape, (select shape from boundaries.county_boundaries where name = 'SALT LAKE'))"
+    },
+    "parcels_lir_millcreek": {
+      "rows": 27337,
+      "sql": "select p.* from cadastre.salt_lake_county_parcels_lir p where ST_Intersects(p.shape, ST_Buffer((select shape from boundaries.municipal_boundaries where name = 'Millcreek'), 200))"
+    },
+    "quaternary_faults": {
+      "rows": 609,
+      "sql": "select f.* from geoscience.quaternary_faults f where ST_Intersects(f.shape, (select shape from boundaries.county_boundaries where name = 'SALT LAKE'))"
+    },
+    "parks_local": {
+      "rows": 636,
+      "sql": "select p.* from recreation.parks_local p where ST_Intersects(p.shape, (select shape from boundaries.county_boundaries where name = 'SALT LAKE'))"
+    },
+    "stream_gauges_nhd": {
+      "rows": 41,
+      "sql": "select g.* from water.stream_gauges_nhd g where ST_Intersects(g.shape, ST_MakeEnvelope(418000, 4478000, 454000, 4512000, 26912))"
+    },
+    "streams_nhd": {
+      "rows": 1452,
+      "sql": "select s.* from water.streams_nhd s where ST_Intersects(s.shape, ST_MakeEnvelope(418000, 4478000, 454000, 4512000, 26912))"
+    }
+  }
+}

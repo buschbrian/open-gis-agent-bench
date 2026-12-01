@@ -1,0 +1,33 @@
+{
+  "00": {"family": "warm-up", "files": {
+    "stations_per_municipality.csv": {"type": "table", "key": "municipality", "cols": {"stations": {"abs": 0}}}}},
+  "01": {"family": "Spatial joining and geocoding", "files": {
+    "address_counts.csv": {"type": "table", "key": "municipality", "cols": {"address_points": {"rel": 0.002, "abs": 2}}}}},
+  "02": {"family": "Spatial joining and geocoding", "files": {
+    "geocoded_stations.csv": {"type": "geocode", "key": "station_id", "flag": "matched", "accepted": "accepted_points.json", "dist_m": 5}}},
+  "03": {"family": "Spatial joining and geocoding", "files": {
+    "schools_per_tract.csv": {"type": "table", "key": "geoid", "cols": {"schools": {"abs": 0}}}}},
+  "04": {"family": "Spatial overlay and suitability", "files": {
+    "agency_acres.csv": {"type": "table", "key": "agency", "cols": {"acres": {"rel": 0.005, "abs": 0.5}}, "extra_ok_if_zero": true}}},
+  "05": {"family": "Spatial overlay and suitability", "files": {
+    "parcels_near_faults.csv": {"type": "idset", "key": "parcel_id", "excused": "excused.json"}}},
+  "06": {"family": "Spatial overlay and suitability", "files": {
+    "tract_park_access.csv": {"type": "table", "key": "geoid", "cols": {"pct_within": {"abs": 0.75}}}}},
+  "07": {"family": "Terrain modeling and hydrology", "files": {
+    "steep_share.csv": {"type": "table", "key": "municipality", "cols": {"pct_steep": {"abs": 2.0}}}}},
+  "08": {"family": "Terrain modeling and hydrology", "files": {
+    "watershed.gpkg": {"type": "polygon", "crs": 26912, "iou": 0.9},
+    "watershed_area.csv": {"type": "single", "cols": {"area_km2": {"rel": 0.03}}}}},
+  "09": {"family": "Terrain modeling and hydrology", "files": {
+    "viewshed.gpkg": {"type": "polygon", "crs": 26912, "iou": 0.85},
+    "viewshed_area.csv": {"type": "single", "cols": {"visible_km2": {"rel": 0.03}}}}},
+  "10": {"family": "Spatial pattern analysis", "files": {
+    "ann.csv": {"type": "single", "cols": {"observed_mean_m": {"rel": 0.005}, "expected_mean_m": {"rel": 0.005},
+                                           "nn_ratio": {"rel": 0.005}, "z_score": {"rel": 0.01}}}}},
+  "11": {"family": "Spatial pattern analysis", "files": {
+    "morans_i.csv": {"type": "single", "cols": {"morans_i": {"abs": 0.002}, "z_score": {"abs": 0.1}}}}},
+  "12": {"family": "Remote sensing and image analysis", "files": {
+    "park_ndvi.csv": {"type": "table", "key": "park_id", "cols": {"mean_ndvi": {"abs": 0.02}}}}},
+  "13": {"family": "Remote sensing and image analysis", "files": {
+    "forest_to_developed.csv": {"type": "single", "cols": {"acres": {"rel": 0.02}}}}}
+}

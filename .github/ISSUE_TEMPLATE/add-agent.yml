@@ -1,0 +1,21 @@
+name: Add an agent or model
+description: Propose a new agent product, model, or harness configuration.
+labels: ["agents"]
+body:
+  - type: input
+    id: product
+    attributes:
+      label: Product, model and version
+      placeholder: "Some CLI 1.2.3 with model-x at high effort"
+    validations:
+      required: true
+  - type: textarea
+    id: headless
+    attributes:
+      label: How it runs headless
+      description: The command line, how the prompt is passed, the output format, and how tokens or cost are reported.
+  - type: textarea
+    id: isolation
+    attributes:
+      label: Isolation
+      description: How to stop it from loading user-level instructions, memory, skills, MCP servers and web tools.
