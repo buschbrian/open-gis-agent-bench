@@ -1,0 +1,14 @@
+{
+  "perimeter": "WFIGS_Interagency_Perimeters OBJECTID 49408 (Forsyth, final)",
+  "projWin_32612": [
+    275100,
+    4147080,
+    288840,
+    4132720
+  ],
+  "scenes": {
+    "pre_20250618": "S2C_T12STG_20250618T182701_L2A",
+    "post_20250819": "S2A_T12STG_20250819T182837_L2A",
+    "post_20250916": "S2C_T12STG_20250916T183035_L2A"
+  }
+}

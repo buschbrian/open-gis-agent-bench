@@ -7,5 +7,7 @@
 - [[Running the benchmark]]
 - [[Isolation and fairness]]
 - [[Lessons learned]]
+- [[Results]]
+- [[Making it harder]]
 - [[Roadmap]]
 - [[FAQ]]

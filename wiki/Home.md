@@ -12,13 +12,17 @@ with that paper.
 - [[Running the benchmark]]: setting up the toolkit, running agents, grading.
 - [[Isolation and fairness]]: keeping agents away from answers and from user-level setup.
 - [[Lessons learned]]: what went wrong while building the dev set, and how it was fixed.
+- [[Results]]: both rounds, and the older-model experiments.
+- [[Making it harder]]: current agents pass everything so far. What would make them fail? Ideas welcome.
 - [[Roadmap]]: the hidden test set, more regions, a fixed-toolkit harness, and repeated runs.
 - [[FAQ]]
 
 ## Status
 
-- Dev set: 13 tasks on Utah public data, with answers published.
-- First run: six agent configurations, one run per task. It's in progress, and results will be
-  posted once they've been checked.
+- **Tasks:** 13 dev-set tasks on Utah public data, plus 3 harder round 2 prototypes. All
+  answers are published.
+- **Results:** six current agent setups passed all 16 tasks. Claude Haiku 4.5, an older and
+  smaller model, passed 10 of 16. See [[Results]].
+- **The open question** is how to write tasks that current agents fail. See [[Making it harder]].
 
 Comments and help are welcome in [Discussions](https://github.com/buschbrian/open-gis-agent-bench/discussions).

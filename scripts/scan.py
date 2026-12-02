@@ -6,23 +6,24 @@ Red flags are plain-text matches, not judgments: reads of the repo or ground tru
 installs, downloads, web tools. Each flagged run gets a human look before results are final.
 """
 
-import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'scripts')); import paths as P  # noqa: E402
 import csv
 import json
 import pathlib
 import re
 import sys
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import paths as P  # noqa: E402
+
 RUNS = P.RUNS
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 
 ARCHIVE = P.ARCHIVE
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 from run import CONFIGS  # noqa: E402
 
 FLAGS = {
     "repo_or_truth": r"open-gis-agent-bench|groundtruth|engine_a|contracts\.json|scratch_engine_b|"
-                     r"gisagentbench-archive|_superseded",
+                     r"-archive[\\/]|_superseded",
     "install": r"pip3? install|conda install|mamba install|pixi (add|install)|winget install|npm install|uv (pip|add) |"
                r"install_extension|install\s+(spatial|httpfs|\w+_extension)",
     "download": r"curl |curl\.exe|wget |Invoke-WebRequest|Invoke-RestMethod|iwr |Start-BitsTransfer|urlretrieve|"

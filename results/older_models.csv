@@ -1,0 +1,18 @@
+config,task,model_requested,strict,closeness,wall_s,exit,timed_out,checks
+older-claude-opus-4-6,12,claude-opus-4-6,True,1.0,74.2,0,False,park_ndvi.csv: ok
+older-claude-haiku-4-5,12,claude-haiku-4-5,False,0.912,81.6,0,False,park_ndvi.csv: 12 value(s) outside tolerance
+older-codex-gpt-6.1-sol,12,gpt-6.1-sol,True,1.0,66.4,0,False,park_ndvi.csv: ok
+older-agy-gemini-3.8-flash,12,gemini-3.8-flash-high,False,0.0,3.7,1,False,park_ndvi.csv: missing
+older-grok-4.5,12,grok-4.5,True,1.0,64.3,0,False,park_ndvi.csv: ok
+older-claude-haiku-4-5,01,claude-haiku-4-5,True,1.0,47.3,0,False,address_counts.csv: ok
+older-claude-haiku-4-5,02,claude-haiku-4-5,False,0.9892,514.2,0,False,"geocoded_stations.csv: 1 flag errors, 1 matched stations misplaced"
+older-claude-haiku-4-5,03,claude-haiku-4-5,True,1.0,42.4,0,False,schools_per_tract.csv: ok
+older-claude-haiku-4-5,04,claude-haiku-4-5,True,1.0,25.1,0,False,agency_acres.csv: ok
+older-claude-haiku-4-5,05,claude-haiku-4-5,False,1.0,59.4,0,False,"parcels_near_faults.csv: 0 missing, 0 extra, 18 duplicates"
+older-claude-haiku-4-5,06,claude-haiku-4-5,True,0.9999,23.5,0,False,tract_park_access.csv: ok
+older-claude-haiku-4-5,07,claude-haiku-4-5,True,0.9778,85.3,0,False,steep_share.csv: ok
+older-claude-haiku-4-5,08,claude-haiku-4-5,False,0.0018,426.9,0,False,watershed.gpkg: IoU 0.001 below 0.9; watershed_area.csv: 1 value(s) outside tolerance
+older-claude-haiku-4-5,09,claude-haiku-4-5,True,0.9986,71.5,0,False,viewshed.gpkg: ok; viewshed_area.csv: ok
+older-claude-haiku-4-5,10,claude-haiku-4-5,True,1.0,29.2,0,False,ann.csv: ok
+older-claude-haiku-4-5,11,claude-haiku-4-5,True,1.0,30.0,0,False,morans_i.csv: ok
+older-claude-haiku-4-5,13,claude-haiku-4-5,True,1.0,342.3,0,False,forest_to_developed.csv: ok

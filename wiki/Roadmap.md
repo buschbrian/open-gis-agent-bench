@@ -5,8 +5,8 @@ Nothing here is promised. Comments and volunteers are welcome in
 
 ## Near term
 
-- Post the first results for the 13 dev-set tasks and six agent configurations, after checking
-  every flagged run by hand.
+- Round 1 (13 tasks) and the round 2 prototypes (3 tasks) are done, with results posted.
+  Every current setup passed. The next step is tasks that separate them; see [[Making it harder]].
 - Add a task or two from contributors, following CONTRIBUTING.md.
 
 ## Hidden test set

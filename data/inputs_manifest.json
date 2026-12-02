@@ -162,5 +162,107 @@
       "bytes": 1027327,
       "sha256": "f28ce6a8d64fefb09cbc3a7134afcea1fa277a6644f74ea9fd82869217cde095"
     }
+  },
+  "21": {
+    "forsyth_final_perimeter.geojson": {
+      "bytes": 369818,
+      "sha256": "ba723c2d5283f1e2e39fe593c964da75bb6f0fccf19585bedeaa960fbcdf0db7"
+    },
+    "S2A_T12STG_20250819_B08.tif": {
+      "bytes": 2828884,
+      "sha256": "241e81c202dff731db2c7e365754bc650f1d6bfdc4b100a66cf1eeb96497b80f"
+    },
+    "S2A_T12STG_20250819_B12.tif": {
+      "bytes": 777924,
+      "sha256": "0ddc5534e17a5ad9cbb04a14b3b2dcaaaed8747fad12915924a32fe72b9fddf6"
+    },
+    "S2A_T12STG_20250819_B8A.tif": {
+      "bytes": 781553,
+      "sha256": "03905271c3826f0c1f926e57b0ee3bf7a91b5b49bc8da6b179fdb63628d7f672"
+    },
+    "S2A_T12STG_20250819_L2A.json": {
+      "bytes": 17684,
+      "sha256": "fa4101420d4475182991594f279243e6673f9206b1c17f34d2e057a81f630d89"
+    },
+    "S2A_T12STG_20250819_SCL.tif": {
+      "bytes": 47979,
+      "sha256": "faabfa31ce6c2d4108efd848002c5700330187c3eb4777a358a370a455e8a661"
+    },
+    "S2C_T12STG_20250618_B08.tif": {
+      "bytes": 2778456,
+      "sha256": "c5b5339e78cbf4bec5197fcaaaf993ae5ee30615597c6e2939aee18c12fdf8c7"
+    },
+    "S2C_T12STG_20250618_B12.tif": {
+      "bytes": 773284,
+      "sha256": "48e1dee8a17ead62802814862c48abff83272ab387d63ae44c9560ec97c399b6"
+    },
+    "S2C_T12STG_20250618_B8A.tif": {
+      "bytes": 775015,
+      "sha256": "66ddfa8939181d7f538932fea4c08db3c6498d62167b755d8c29489ac3be7f7c"
+    },
+    "S2C_T12STG_20250618_L2A.json": {
+      "bytes": 17680,
+      "sha256": "85dc784fb440d5592c75c9e4e3de52929c0bfc6d7a4b30c0b9630e0fd921fe2e"
+    },
+    "S2C_T12STG_20250618_SCL.tif": {
+      "bytes": 48161,
+      "sha256": "d8fcb4c4eb1b921a60d9ab0cec785dc7574642cb480f1fbdd8f695a7d18a631c"
+    },
+    "S2C_T12STG_20250916_B08.tif": {
+      "bytes": 2850132,
+      "sha256": "049d03561ce65478ba9e279f54173d0835bff36ba982ce011a64decbd0d3a611"
+    },
+    "S2C_T12STG_20250916_B12.tif": {
+      "bytes": 782291,
+      "sha256": "e9d4823758708e451018a8a494d965021877b5ff6c6f2994c7d7bb7f3d8a8830"
+    },
+    "S2C_T12STG_20250916_B8A.tif": {
+      "bytes": 781237,
+      "sha256": "af728c6e282cf0325f242bf6a5cd73fb9255882f0c60affd5c1b72fcf540844f"
+    },
+    "S2C_T12STG_20250916_L2A.json": {
+      "bytes": 17665,
+      "sha256": "9af1100eb0756ea202ce2d650d3d66eec8440e5279c075390a794baea5cfc44c"
+    },
+    "S2C_T12STG_20250916_SCL.tif": {
+      "bytes": 50293,
+      "sha256": "8031d4b47d696fff37416015538df758dcf2ba12a49f7ace8516705af5bd965f"
+    }
+  },
+  "22": {
+    "dem_10m_utm12n.tif": {
+      "bytes": 48444681,
+      "sha256": "fb96d11ad00081effc728a3e79237e928bd12030eb4bada7e25acbec071c186f"
+    },
+    "dem_10m_utm12n.tif.aux.xml": {
+      "bytes": 384,
+      "sha256": "c84e9b8ec3f80f023476c25a77fd7154de4955873f99c6cebf2a1851a696c2a2"
+    },
+    "gauge.csv": {
+      "bytes": 110,
+      "sha256": "91b4c537aead0ee979e357dcce58d119e0b79b727e18f47e8be9b12cfd5a2bec"
+    },
+    "streams_nhd.gpkg": {
+      "bytes": 1282048,
+      "sha256": "5e792596d3ccd495bbd2f0a28feaa0a2e56631f6d9293016babbb18b578d3fda"
+    }
+  },
+  "23": {
+    "municipalities.gpkg": {
+      "bytes": 155648,
+      "sha256": "990f8eb4bafaefbbb490c7f7da808455cdfa71925024a606920ee8a279dba643"
+    },
+    "steep_share.py": {
+      "bytes": 904,
+      "sha256": "ff6262a3833eec841c8036c1c5ccaee4018287ab3497902f1252c585b11e4568"
+    },
+    "steep_share_colleague.csv": {
+      "bytes": 135,
+      "sha256": "d1628edc3b80d148bbfe1cb3a6dcdee76eceaef0fb9752fd80ae64291a40c1e2"
+    },
+    "USGS_13_n41w112_clip.tif": {
+      "bytes": 79818308,
+      "sha256": "148cab9dcadeafb7e7ea888118962f7d40d4c4caa5e79714b92ee9f252fb6904"
+    }
   }
 }

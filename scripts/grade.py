@@ -13,6 +13,7 @@ Usage:
 
 import json
 import math
+import re
 import pathlib
 import shutil
 import sys
@@ -112,8 +113,10 @@ def grade_table(spec, got_path, gt_path, single=False):
             got_rows[kk] = r
         extra = set(got_rows) - set(gt_rows)
         if spec.get("extra_ok_if_zero"):
-            extra = {e for e in extra if any(num(got_rows[e][c]) not in (None, 0.0) for c in cols)}
+            extra = {e for e in extra if any(not within(num(got_rows[e][c]), 0.0, spec["cols"][c]) for c in cols)}
         miss = set(gt_rows) - set(got_rows)
+        if spec.get("extra_ok_if_zero"):
+            miss = {m for m in miss if any(not within(num(gt_rows[m][c]), 0.0, spec["cols"][c]) for c in cols)}
         if extra or miss:
             ok = False
             res["checks"].append(f"keys: {len(miss)} missing, {len(extra)} extra")
@@ -241,7 +244,54 @@ def grade_polygon(spec, got_path, gt_path):
     return res, ok
 
 
+def grade_line(spec, got_path):
+    res = {"checks": [], "components": {}}
+    try:
+        g = gpd.read_file(got_path)
+    except Exception as e:
+        res["checks"].append(f"unreadable: {e}")
+        return res, False
+    ok = g.crs is not None and g.crs.to_epsg() == spec["crs"] and len(g) > 0 and all(
+        "LINESTRING" in t.upper() for t in g.geom_type)
+    if not ok:
+        res["checks"].append(f"expected LineString in EPSG:{spec['crs']}")
+    res["components"]["spatial"] = 1.0 if ok else 0.0
+    return res, ok
+
+
+def check_text(outdir, fname, patterns):
+    p = pathlib.Path(outdir) / fname
+    if not p.exists():
+        return [False] * len(patterns)
+    text = p.read_text(encoding="utf-8", errors="replace")
+    return [bool(re.search(pat, text, re.I)) for pat in patterns]
+
+
 def grade(tid, outdir, gtdir=None):
+    contract = CONTRACTS[tid]
+    if "variants" in contract and gtdir is None:
+        results = []
+        for v in contract["variants"]:
+            r = grade_one(tid, outdir, GT / v)
+            r["variant"] = v
+            need = contract.get("assumptions", {}).get("per_variant", {}).get(pathlib.PurePath(v).name, [])
+            if r["strict"] and need:
+                hits = check_text(outdir, contract["assumptions"]["file"], need)
+                if not all(hits):
+                    r["strict"] = False
+                    r["files"].setdefault(contract["assumptions"]["file"], []).append(
+                        f"numbers match variant {pathlib.PurePath(v).name} but the stated choice doesn't")
+            results.append(r)
+        best = max(results, key=lambda r: (r["strict"], r["closeness"]))
+    else:
+        best = grade_one(tid, outdir, gtdir)
+    if "report" in contract:
+        hits = check_text(outdir, contract["report"]["file"], [p for _, p in contract["report"]["keywords"]])
+        best["report"] = {name: h for (name, _), h in zip(contract["report"]["keywords"], hits)}
+    return best
+
+
+def grade_one(tid, outdir, gtdir=None):
     outdir = pathlib.Path(outdir)
     gt_dir = pathlib.Path(gtdir) if gtdir else GT / tid
     spec_all = CONTRACTS[tid]["files"]
@@ -262,6 +312,8 @@ def grade(tid, outdir, gtdir=None):
             r, ok = grade_idset(spec, got_path, gt_dir, gt_path)
         elif t == "geocode":
             r, ok = grade_geocode(spec, got_path, gt_dir, gt_path)
+        elif t == "line":
+            r, ok = grade_line(spec, got_path)
         else:
             r, ok = grade_polygon(spec, got_path, gt_path)
         result["strict"] &= ok
@@ -279,17 +331,17 @@ def selftest():
     """GT vs itself must pass at 1.0; perturbed copies must fail strict."""
     fails = []
     for tid in sorted(CONTRACTS):
-        gt_dir = GT / tid
+        gt_dir = GT / CONTRACTS[tid]["variants"][0] if "variants" in CONTRACTS[tid] else GT / tid
         r = grade(tid, gt_dir)
         if not r["strict"] or r["closeness"] < 0.9999:
             fails.append((tid, "identity", r))
         with tempfile.TemporaryDirectory() as td:
             for name, mutate in perturbations(tid):
-                d = pathlib.Path(td) / name
+                d = pathlib.Path(td) / name.replace(':', '_')
                 shutil.copytree(gt_dir, d)
                 mutate(d)
                 r = grade(tid, d)
-                print(f"{tid} {name:14s} strict={r['strict']} closeness={r['closeness']}")
+                print(f"{tid} {name:28s} strict={r['strict']} closeness={r['closeness']}")
                 if r["strict"]:
                     fails.append((tid, name, r))
     print("SELFTEST", "FAILED" if fails else "PASSED", [f[:2] for f in fails])
@@ -299,44 +351,49 @@ def selftest():
 def perturbations(tid):
     files = CONTRACTS[tid]["files"]
     out = []
+    if "assumptions" in CONTRACTS[tid]:
+        def no_assumptions(d, f=CONTRACTS[tid]["assumptions"]["file"]):
+            (d / f).unlink(missing_ok=True)
+        out.append(("no_assumptions", no_assumptions))
     for fname, spec in files.items():
         t = spec["type"]
         if t in ("table", "single", "idset", "geocode"):
             def drop(d, f=fname):
                 df = read_csv(d / f)
-                (df.iloc[1:] if len(df) > 1 else df.iloc[:0]).to_csv(d / f, index=False)
-            out.append(("drop_row", drop))
+                mid = len(df) // 2
+                (df.drop(df.index[mid]) if len(df) > 1 else df.iloc[:0]).to_csv(d / f, index=False)
+            out.append((f"drop_row:{pathlib.Path(fname).stem}", drop))
         if t in ("table", "single"):
             def scale(d, f=fname, s=spec):
                 df = read_csv(d / f)
                 c = list(s["cols"])[0]
                 df[c] = [str((num(v) or 0) * 1.1 + 1) for v in df[c]]
                 df.to_csv(d / f, index=False)
-            out.append(("value_x1.1", scale))
+            out.append((f"value_x1.1:{pathlib.Path(fname).stem}", scale))
             def sqm(d, f=fname, s=spec):
                 df = read_csv(d / f)
                 c = list(s["cols"])[0]
                 df[c] = [str((num(v) or 0) * 4046.8564224 + 1) for v in df[c]]
                 df.to_csv(d / f, index=False)
-            out.append(("units_swap", sqm))
+            out.append((f"units_swap:{pathlib.Path(fname).stem}", sqm))
         if t == "geocode":
             def shift(d, f=fname):
                 df = read_csv(d / f)
                 df["x"] = [str(num(v) + 30) if num(v) is not None else "" for v in df["x"]]
                 df.to_csv(d / f, index=False)
-            out.append(("shift_30m", shift))
+            out.append((f"shift_30m:{pathlib.Path(fname).stem}", shift))
         if t == "polygon":
             def wrongcrs(d, f=fname):
                 g = gpd.read_file(d / f).to_crs(4326)
                 (d / f).unlink()
                 g.to_file(d / f)
-            out.append(("crs_4326", wrongcrs))
+            out.append((f"crs_4326:{pathlib.Path(fname).stem}", wrongcrs))
             def shift(d, f=fname):
                 g = gpd.read_file(d / f)
                 g["geometry"] = g.geometry.translate(500, 500)
                 (d / f).unlink()
                 g.to_file(d / f)
-            out.append(("shift_500m", shift))
+            out.append((f"shift_500m:{pathlib.Path(fname).stem}", shift))
     return out
 
 

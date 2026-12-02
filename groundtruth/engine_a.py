@@ -1,7 +1,7 @@
 """Engine A ground truth: GeoPandas, Rasterio, GDAL, pysheds, gdal_viewshed, esda.
 
 Writes each task's deliverables to groundtruth/<id>/ in the exact contract format.
-Run: pixi run --manifest-path ../env/pixi.toml python engine_a.py [ids...]
+Run: pixi run --manifest-path $GISBENCH_HOME/env/pixi.toml python engine_a.py [ids...]
 """
 
 import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / 'scripts')); import paths as P  # noqa: E402

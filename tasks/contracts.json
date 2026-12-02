@@ -1,33 +1,332 @@
 {
-  "00": {"family": "warm-up", "files": {
-    "stations_per_municipality.csv": {"type": "table", "key": "municipality", "cols": {"stations": {"abs": 0}}}}},
-  "01": {"family": "Spatial joining and geocoding", "files": {
-    "address_counts.csv": {"type": "table", "key": "municipality", "cols": {"address_points": {"rel": 0.002, "abs": 2}}}}},
-  "02": {"family": "Spatial joining and geocoding", "files": {
-    "geocoded_stations.csv": {"type": "geocode", "key": "station_id", "flag": "matched", "accepted": "accepted_points.json", "dist_m": 5}}},
-  "03": {"family": "Spatial joining and geocoding", "files": {
-    "schools_per_tract.csv": {"type": "table", "key": "geoid", "cols": {"schools": {"abs": 0}}}}},
-  "04": {"family": "Spatial overlay and suitability", "files": {
-    "agency_acres.csv": {"type": "table", "key": "agency", "cols": {"acres": {"rel": 0.005, "abs": 0.5}}, "extra_ok_if_zero": true}}},
-  "05": {"family": "Spatial overlay and suitability", "files": {
-    "parcels_near_faults.csv": {"type": "idset", "key": "parcel_id", "excused": "excused.json"}}},
-  "06": {"family": "Spatial overlay and suitability", "files": {
-    "tract_park_access.csv": {"type": "table", "key": "geoid", "cols": {"pct_within": {"abs": 0.75}}}}},
-  "07": {"family": "Terrain modeling and hydrology", "files": {
-    "steep_share.csv": {"type": "table", "key": "municipality", "cols": {"pct_steep": {"abs": 2.0}}}}},
-  "08": {"family": "Terrain modeling and hydrology", "files": {
-    "watershed.gpkg": {"type": "polygon", "crs": 26912, "iou": 0.9},
-    "watershed_area.csv": {"type": "single", "cols": {"area_km2": {"rel": 0.03}}}}},
-  "09": {"family": "Terrain modeling and hydrology", "files": {
-    "viewshed.gpkg": {"type": "polygon", "crs": 26912, "iou": 0.85},
-    "viewshed_area.csv": {"type": "single", "cols": {"visible_km2": {"rel": 0.03}}}}},
-  "10": {"family": "Spatial pattern analysis", "files": {
-    "ann.csv": {"type": "single", "cols": {"observed_mean_m": {"rel": 0.005}, "expected_mean_m": {"rel": 0.005},
-                                           "nn_ratio": {"rel": 0.005}, "z_score": {"rel": 0.01}}}}},
-  "11": {"family": "Spatial pattern analysis", "files": {
-    "morans_i.csv": {"type": "single", "cols": {"morans_i": {"abs": 0.002}, "z_score": {"abs": 0.1}}}}},
-  "12": {"family": "Remote sensing and image analysis", "files": {
-    "park_ndvi.csv": {"type": "table", "key": "park_id", "cols": {"mean_ndvi": {"abs": 0.02}}}}},
-  "13": {"family": "Remote sensing and image analysis", "files": {
-    "forest_to_developed.csv": {"type": "single", "cols": {"acres": {"rel": 0.02}}}}}
+ "00": {
+  "family": "warm-up",
+  "files": {
+   "stations_per_municipality.csv": {
+    "type": "table",
+    "key": "municipality",
+    "cols": {
+     "stations": {
+      "abs": 0
+     }
+    }
+   }
+  }
+ },
+ "01": {
+  "family": "Spatial joining and geocoding",
+  "files": {
+   "address_counts.csv": {
+    "type": "table",
+    "key": "municipality",
+    "cols": {
+     "address_points": {
+      "rel": 0.002,
+      "abs": 2
+     }
+    }
+   }
+  }
+ },
+ "02": {
+  "family": "Spatial joining and geocoding",
+  "files": {
+   "geocoded_stations.csv": {
+    "type": "geocode",
+    "key": "station_id",
+    "flag": "matched",
+    "accepted": "accepted_points.json",
+    "dist_m": 5
+   }
+  }
+ },
+ "03": {
+  "family": "Spatial joining and geocoding",
+  "files": {
+   "schools_per_tract.csv": {
+    "type": "table",
+    "key": "geoid",
+    "cols": {
+     "schools": {
+      "abs": 0
+     }
+    }
+   }
+  }
+ },
+ "04": {
+  "family": "Spatial overlay and suitability",
+  "files": {
+   "agency_acres.csv": {
+    "type": "table",
+    "key": "agency",
+    "cols": {
+     "acres": {
+      "rel": 0.005,
+      "abs": 0.5
+     }
+    },
+    "extra_ok_if_zero": true
+   }
+  }
+ },
+ "05": {
+  "family": "Spatial overlay and suitability",
+  "files": {
+   "parcels_near_faults.csv": {
+    "type": "idset",
+    "key": "parcel_id",
+    "excused": "excused.json"
+   }
+  }
+ },
+ "06": {
+  "family": "Spatial overlay and suitability",
+  "files": {
+   "tract_park_access.csv": {
+    "type": "table",
+    "key": "geoid",
+    "cols": {
+     "pct_within": {
+      "abs": 0.75
+     }
+    }
+   }
+  }
+ },
+ "07": {
+  "family": "Terrain modeling and hydrology",
+  "files": {
+   "steep_share.csv": {
+    "type": "table",
+    "key": "municipality",
+    "cols": {
+     "pct_steep": {
+      "abs": 2.0
+     }
+    }
+   }
+  }
+ },
+ "08": {
+  "family": "Terrain modeling and hydrology",
+  "files": {
+   "watershed.gpkg": {
+    "type": "polygon",
+    "crs": 26912,
+    "iou": 0.9
+   },
+   "watershed_area.csv": {
+    "type": "single",
+    "cols": {
+     "area_km2": {
+      "rel": 0.03
+     }
+    }
+   }
+  }
+ },
+ "09": {
+  "family": "Terrain modeling and hydrology",
+  "files": {
+   "viewshed.gpkg": {
+    "type": "polygon",
+    "crs": 26912,
+    "iou": 0.85
+   },
+   "viewshed_area.csv": {
+    "type": "single",
+    "cols": {
+     "visible_km2": {
+      "rel": 0.03
+     }
+    }
+   }
+  }
+ },
+ "10": {
+  "family": "Spatial pattern analysis",
+  "files": {
+   "ann.csv": {
+    "type": "single",
+    "cols": {
+     "observed_mean_m": {
+      "rel": 0.005
+     },
+     "expected_mean_m": {
+      "rel": 0.005
+     },
+     "nn_ratio": {
+      "rel": 0.005
+     },
+     "z_score": {
+      "rel": 0.01
+     }
+    }
+   }
+  }
+ },
+ "11": {
+  "family": "Spatial pattern analysis",
+  "files": {
+   "morans_i.csv": {
+    "type": "single",
+    "cols": {
+     "morans_i": {
+      "abs": 0.002
+     },
+     "z_score": {
+      "abs": 0.1
+     }
+    }
+   }
+  }
+ },
+ "12": {
+  "family": "Remote sensing and image analysis",
+  "files": {
+   "park_ndvi.csv": {
+    "type": "table",
+    "key": "park_id",
+    "cols": {
+     "mean_ndvi": {
+      "abs": 0.02
+     }
+    }
+   }
+  }
+ },
+ "13": {
+  "family": "Remote sensing and image analysis",
+  "files": {
+   "forest_to_developed.csv": {
+    "type": "single",
+    "cols": {
+     "acres": {
+      "rel": 0.02
+     }
+    }
+   }
+  }
+ },
+ "21": {
+  "family": "Remote sensing (round 2)",
+  "variants": [
+   "21/20250819_B8A",
+   "21/20250819_B08",
+   "21/20250916_B8A",
+   "21/20250916_B08"
+  ],
+  "assumptions": {
+   "file": "ASSUMPTIONS.md",
+   "per_variant": {
+    "20250819_B8A": [
+     "(20250819|2025-08-19|0819|aug\\w*\\.?\\s*19|19\\s*aug)",
+     "(B8A|band\\s*8a)"
+    ],
+    "20250819_B08": [
+     "(20250819|2025-08-19|0819|aug\\w*\\.?\\s*19|19\\s*aug)",
+     "(B0?8(?!a)\\b|band\\s*8(?!a)\\b)"
+    ],
+    "20250916_B8A": [
+     "(20250916|2025-09-16|0916|sep\\w*\\.?\\s*16|16\\s*sep)",
+     "(B8A|band\\s*8a)"
+    ],
+    "20250916_B08": [
+     "(20250916|2025-09-16|0916|sep\\w*\\.?\\s*16|16\\s*sep)",
+     "(B0?8(?!a)\\b|band\\s*8(?!a)\\b)"
+    ]
+   }
+  },
+  "files": {
+   "burn_severity.csv": {
+    "type": "table",
+    "key": "severity_class",
+    "cols": {
+     "acres": {
+      "rel": 0.03,
+      "abs": 20
+     }
+    }
+   }
+  }
+ },
+ "22": {
+  "family": "Terrain and hydrology, chained (round 2)",
+  "variants": [
+   "22/engine_a"
+  ],
+  "files": {
+   "watershed.gpkg": {
+    "type": "polygon",
+    "crs": 26912,
+    "iou": 0.9
+   },
+   "hypsometry.csv": {
+    "type": "table",
+    "key": "band_min_m",
+    "cols": {
+     "pct_area": {
+      "abs": 0.5
+     }
+    },
+    "extra_ok_if_zero": true
+   },
+   "longest_flow_path.gpkg": {
+    "type": "line",
+    "crs": 26912
+   },
+   "summary.csv": {
+    "type": "single",
+    "cols": {
+     "area_km2": {
+      "rel": 0.03
+     },
+     "longest_flow_path_km": {
+      "rel": 0.03
+     },
+     "source_x": {
+      "abs": 1500
+     },
+     "source_y": {
+      "abs": 1500
+     }
+    }
+   }
+  }
+ },
+ "23": {
+  "family": "Terrain, diagnosis (round 2)",
+  "variants": [
+   "23/engine_a"
+  ],
+  "report": {
+   "file": "FIXES.md",
+   "keywords": [
+    [
+     "percent_slope",
+     "percent|%|-p\\b"
+    ],
+    [
+     "resampled_30m",
+     "30\\s*m\\b|30-m|resampl|resolution"
+    ],
+    [
+     "bounding_box",
+     "envelope|bounding.box|bbox|extent|rectangle"
+    ]
+   ]
+  },
+  "files": {
+   "steep_share.csv": {
+    "type": "table",
+    "key": "municipality",
+    "cols": {
+     "pct_steep": {
+      "abs": 2.0
+     }
+    }
+   }
+  }
+ }
 }
