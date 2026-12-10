@@ -181,3 +181,63 @@ model. Current agents still clear them, and so far this benchmark hasn't separat
 What separates the current setups is wall time: about 5 minutes for Opus and Sonnet against
 53 for Grok, over the same three tasks. Three tasks, one run each: an illustration, not a
 measurement.
+
+## Side experiment (2026-12-09 to 12-10): TerraLab geoai-skills, with and without
+
+**Question.** Does a published GIS skill pack help an agent? We used TerraLab's
+[geoai-skills](https://github.com/TerraLabAI/geoai-skills) at commit fa3d4f7: 15 skills,
+copied to `$GISBENCH_HOME/plugins/geoai-skills`.
+
+**Setup.** Each agent ran tasks 02, 08, 12 and 21 three times in each arm. Haiku 4.5 had failed
+these four in ways the skills cover. Grok 4.7 had passed all four.
+
+| Agent | How the skills loaded |
+|---|---|
+| Haiku 4.5 | `--plugin-dir` |
+| Grok 4.7 | A copy of the skills in each run folder's `.grok/skills` |
+
+Otherwise the runs used the scored round's harness unchanged, apart from two additions:
+- **Grok folder trust.** Grok reads project skills only from a folder it trusts, so both Grok
+  arms pass `--trust`.
+- **Process-kill block.** On task 08, Haiku stopped every Python process on the machine with
+  `Get-Process python | Stop-Process -Force`, which killed the runner three times. The last 13 of
+  Haiku's 24 runs, and all of Grok's, ran with deny rules for `taskkill`, `Stop-Process`,
+  `pkill`, `wmic` and similar commands. The block fired once, in a Haiku run without skills
+  (round 3, task 08). Both arms of each agent had the same rules.
+
+Runs: `scripts/run_skills_ab.py`. Data: `results/skills_ab.csv` (Haiku) and
+`results/skills_ab_grok.csv` (Grok).
+
+| Agent | Task | Strict passes, without / with | Mean closeness, without / with | Median minutes, without / with |
+|---|---|---|---|---|
+| Haiku 4.5 | 02 | 1/3 / 1/3 | 0.982 / 0.837 | 6.4 / 3.9 |
+| Haiku 4.5 | 08 | 0/3 / 0/3 | 0.024 / 0.009 | 17.0 / 12.5 |
+| Haiku 4.5 | 12 | 0/3 / 0/3 | 0.912 / 0.913 | 3.1 / 1.4 |
+| Haiku 4.5 | 21 | 0/3 / 0/3 | 0.889 / 0.911 | 2.0 / 1.4 |
+| Grok 4.7 | 02 | 3/3 / 3/3 | 1.000 / 1.000 | 9.8 / 10.9 |
+| Grok 4.7 | 08 | 3/3 / 3/3 | 0.994 / 0.994 | 7.9 / 8.4 |
+| Grok 4.7 | 12 | 3/3 / 3/3 | 1.000 / 1.000 | 5.2 / 6.3 |
+| Grok 4.7 | 21 | 3/3 / 3/3 | 0.999 / 0.999 | 10.8 / 7.8 |
+
+**Did the agents use the skills?**
+- **Haiku: almost never.** The skills loaded in every run with them, as the session init
+  records. Haiku called them in one of 12 runs: round 3, task 21, where it loaded
+  sentinel2-indices and then remote-sensing. That run still failed, at closeness 0.945, the
+  best of Haiku's task 21 runs. In the other 11 runs it never opened a skill.
+- **Grok: every time.** In all 12 runs with skills, Grok read relevant SKILL.md files:
+  remote-sensing and sentinel2-indices for tasks 12 and 21, spatial-analysis for 08, and
+  gis-data for 02.
+
+**Reading this.**
+- **The skills didn't change any pass count.** Haiku passed 1 of 12 in each arm. Grok passed
+  12 of 12 in each arm.
+- **Haiku's differences are noise.** Its runs with skills mostly never loaded them, so the
+  differences between its arms are run-to-run variation. That includes the lower task 02
+  closeness: two runs with skills misplaced 23 stations, and neither had opened a skill.
+- **Grok had no room to improve.** It already passes these tasks, so the skills could only
+  change its speed. Its total time was 103 minutes without skills and 104 with.
+- **What this tests.** A skill pack can help only if the agent reaches for it. The weaker model
+  mostly didn't. The stronger model did, but didn't need to. A fair test of the skills' content
+  would need an agent that fails these tasks and reliably loads skills, or a prompt that tells
+  it the skills exist. That prompt change would make it a different experiment.
+- **Size.** Three runs per arm, on four tasks: an illustration, not a measurement.

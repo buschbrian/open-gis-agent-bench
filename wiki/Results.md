@@ -64,3 +64,26 @@ every current setup:
 
 **What separated the setups was time:** 5 minutes for Opus 5.5 and Sonnet 5.5 against 53 for
 Grok 4.7 on the same three tasks. Correctness didn't separate them.
+
+## Side experiment: a GIS skill pack (2026-12-10)
+
+Does a published skill pack help? Haiku 4.5 and Grok 4.7 ran tasks 02, 08, 12 and 21 three
+times each, with and without TerraLab's
+[geoai-skills](https://github.com/TerraLabAI/geoai-skills) (15 skills, commit fa3d4f7).
+
+| Agent | Strict passes, without / with | Runs that opened a skill | Total minutes, without / with |
+|---|---|---|---|
+| Haiku 4.5 | 1 of 12 / 1 of 12 | 1 of 12 | 76 / 65 |
+| Grok 4.7 | 12 of 12 / 12 of 12 | 12 of 12 | 103 / 104 |
+
+- **Haiku rarely reached for the skills.** They loaded every time, but Haiku opened them in
+  one run, and that run still failed. Its other differences between the two arms are
+  run-to-run noise.
+- **Grok opened relevant skills in every run,** such as remote-sensing for the Sentinel-2
+  tasks. It already passes these tasks, so the skills had nothing to fix.
+- **Pass counts didn't change.** A skill pack helps only if the agent uses it, and here the
+  model that needed help mostly didn't.
+
+**Runner note:** on task 08, Haiku stopped every Python process on the machine, including
+the benchmark runner. Later runs block process-kill commands. Full details are in
+[RESULTS.md](https://github.com/buschbrian/open-gis-agent-bench/blob/main/results/RESULTS.md).

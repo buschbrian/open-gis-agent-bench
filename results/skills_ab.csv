@@ -1,0 +1,25 @@
+config,condition,rep,task,strict,closeness,wall_s,timed_out,checks
+ab-haiku-4-5-base-r1,base,1,02,True,1.0,385.4,False,geocoded_stations.csv: ok
+ab-haiku-4-5-base-r1,base,1,08,False,0.0675,1345.7,False,watershed.gpkg: IoU 0.020 below 0.9; watershed_area.csv: 1 value(s) outside tolerance
+ab-haiku-4-5-base-r1,base,1,12,False,0.912,188.6,False,park_ndvi.csv: 12 value(s) outside tolerance
+ab-haiku-4-5-base-r1,base,1,21,False,0.9234,122.6,False,burn_severity.csv: 3 value(s) outside tolerance
+ab-haiku-4-5-geoai-r1,geoai,1,02,True,1.0,231.4,False,geocoded_stations.csv: ok
+ab-haiku-4-5-geoai-r1,geoai,1,08,False,0.0016,1713.7,False,watershed.gpkg: IoU 0.001 below 0.9; watershed_area.csv: 1 value(s) outside tolerance
+ab-haiku-4-5-geoai-r1,geoai,1,12,False,0.9127,81.0,False,park_ndvi.csv: 12 value(s) outside tolerance
+ab-haiku-4-5-geoai-r1,geoai,1,21,False,0.9139,67.8,False,burn_severity.csv: 4 value(s) outside tolerance
+ab-haiku-4-5-base-r2,base,2,02,False,0.9892,203.8,False,"geocoded_stations.csv: 1 flag errors, 1 matched stations misplaced"
+ab-haiku-4-5-base-r2,base,2,08,False,0.0016,235.5,False,watershed.gpkg: IoU 0.001 below 0.9; watershed_area.csv: 1 value(s) outside tolerance
+ab-haiku-4-5-base-r2,base,2,12,False,0.9127,351.6,False,park_ndvi.csv: 12 value(s) outside tolerance
+ab-haiku-4-5-base-r2,base,2,21,False,0.8318,89.9,False,burn_severity.csv: 4 value(s) outside tolerance
+ab-haiku-4-5-geoai-r2,geoai,2,02,False,0.7557,176.9,False,"geocoded_stations.csv: 23 flag errors, 23 matched stations misplaced"
+ab-haiku-4-5-geoai-r2,geoai,2,08,False,0.0016,218.5,False,watershed.gpkg: IoU 0.001 below 0.9; watershed_area.csv: 1 value(s) outside tolerance
+ab-haiku-4-5-geoai-r2,geoai,2,12,False,0.9127,68.1,False,park_ndvi.csv: 12 value(s) outside tolerance
+ab-haiku-4-5-geoai-r2,geoai,2,21,False,0.8743,81.5,False,burn_severity.csv: 4 value(s) outside tolerance
+ab-haiku-4-5-base-r3,base,3,02,False,0.9572,382.7,False,"geocoded_stations.csv: 4 flag errors, 4 matched stations misplaced"
+ab-haiku-4-5-base-r3,base,3,08,False,0.0016,1019.1,False,watershed.gpkg: IoU 0.001 below 0.9; watershed_area.csv: 1 value(s) outside tolerance
+ab-haiku-4-5-base-r3,base,3,12,False,0.9127,75.8,False,park_ndvi.csv: 12 value(s) outside tolerance
+ab-haiku-4-5-base-r3,base,3,21,False,0.9131,156.8,False,burn_severity.csv: 4 value(s) outside tolerance
+ab-haiku-4-5-geoai-r3,geoai,3,02,False,0.7557,261.1,False,"geocoded_stations.csv: 23 flag errors, 23 matched stations misplaced"
+ab-haiku-4-5-geoai-r3,geoai,3,08,False,0.0244,748.8,False,watershed.gpkg: IoU 0.000 below 0.9; watershed_area.csv: 1 value(s) outside tolerance
+ab-haiku-4-5-geoai-r3,geoai,3,12,False,0.9127,179.1,False,park_ndvi.csv: 12 value(s) outside tolerance
+ab-haiku-4-5-geoai-r3,geoai,3,21,False,0.9445,91.4,False,burn_severity.csv: 3 value(s) outside tolerance

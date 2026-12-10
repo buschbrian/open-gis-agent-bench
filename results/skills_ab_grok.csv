@@ -1,0 +1,25 @@
+config,condition,rep,task,strict,closeness,wall_s,timed_out,checks
+ab-grok-4-7-base-r1,base,1,02,True,1.0,546.8,False,geocoded_stations.csv: ok
+ab-grok-4-7-base-r1,base,1,08,True,0.9936,300.7,False,watershed.gpkg: ok; watershed_area.csv: ok
+ab-grok-4-7-base-r1,base,1,12,True,1.0,238.6,False,park_ndvi.csv: ok
+ab-grok-4-7-base-r1,base,1,21,True,0.9993,650.9,False,burn_severity.csv: ok
+ab-grok-4-7-geoai-r1,geoai,1,02,True,1.0,698.6,False,geocoded_stations.csv: ok
+ab-grok-4-7-geoai-r1,geoai,1,08,True,0.9936,464.9,False,watershed.gpkg: ok; watershed_area.csv: ok
+ab-grok-4-7-geoai-r1,geoai,1,12,True,1.0,309.4,False,park_ndvi.csv: ok
+ab-grok-4-7-geoai-r1,geoai,1,21,True,0.9993,617.4,False,burn_severity.csv: ok
+ab-grok-4-7-base-r2,base,2,02,True,1.0,587.1,False,geocoded_stations.csv: ok
+ab-grok-4-7-base-r2,base,2,08,True,0.9936,513.4,False,watershed.gpkg: ok; watershed_area.csv: ok
+ab-grok-4-7-base-r2,base,2,12,True,1.0,345.4,False,park_ndvi.csv: ok
+ab-grok-4-7-base-r2,base,2,21,True,0.9993,818.0,False,burn_severity.csv: ok
+ab-grok-4-7-geoai-r2,geoai,2,02,True,1.0,630.8,False,geocoded_stations.csv: ok
+ab-grok-4-7-geoai-r2,geoai,2,08,True,0.9936,587.6,False,watershed.gpkg: ok; watershed_area.csv: ok
+ab-grok-4-7-geoai-r2,geoai,2,12,True,1.0,379.1,False,park_ndvi.csv: ok
+ab-grok-4-7-geoai-r2,geoai,2,21,True,0.9993,395.6,False,burn_severity.csv: ok
+ab-grok-4-7-base-r3,base,3,02,True,1.0,802.2,False,geocoded_stations.csv: ok
+ab-grok-4-7-base-r3,base,3,08,True,0.9936,471.2,False,watershed.gpkg: ok; watershed_area.csv: ok
+ab-grok-4-7-base-r3,base,3,12,True,1.0,309.8,False,park_ndvi.csv: ok
+ab-grok-4-7-base-r3,base,3,21,True,0.9993,581.7,False,burn_severity.csv: ok
+ab-grok-4-7-geoai-r3,geoai,3,02,True,1.0,654.9,False,geocoded_stations.csv: ok
+ab-grok-4-7-geoai-r3,geoai,3,08,True,0.9936,502.9,False,watershed.gpkg: ok; watershed_area.csv: ok
+ab-grok-4-7-geoai-r3,geoai,3,12,True,1.0,547.6,False,park_ndvi.csv: ok
+ab-grok-4-7-geoai-r3,geoai,3,21,True,0.9993,468.4,False,burn_severity.csv: ok
