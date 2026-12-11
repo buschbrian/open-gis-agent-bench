@@ -241,3 +241,50 @@ Runs: `scripts/run_skills_ab.py`. Data: `results/skills_ab.csv` (Haiku) and
   would need an agent that fails these tasks and reliably loads skills, or a prompt that tells
   it the skills exist. That prompt change would make it a different experiment.
 - **Size.** Three runs per arm, on four tasks: an illustration, not a measurement.
+
+### Follow-up (2026-12-10): Haiku told the skills exist
+
+**Setup.** This was a third Haiku arm, with the plugin loaded as before. Every task's prompt
+ended with the same paragraph, which named all 15 skills and singled out none of them:
+
+> The geoai-skills plugin is installed. Its skills are geoai-skills:cartography, [... all 15,
+> alphabetical ...], geoai-skills:spatial-sql. Before you start, use the Skill tool to load each
+> skill that applies to this task, and follow it.
+
+The arm ran the same CLI (2.1.333), tasks, three runs each and process-kill block as the other
+two. Runs: `python run_skills_ab.py haiku-named`. Data: `results/skills_ab_named.csv`.
+
+| Task | Strict passes, without / with / named | Mean closeness, without / with / named | Median minutes, named |
+|---|---|---|---|
+| 02 | 1/3 / 1/3 / 1/3 | 0.982 / 0.837 / 0.995 | 4.0 |
+| 08 | 0/3 / 0/3 / 0/3 | 0.024 / 0.009 / 0.011 | 25.2 |
+| 12 | 0/3 / 0/3 / 2/3 | 0.912 / 0.913 / 0.971 | 1.9 |
+| 21 | 0/3 / 0/3 / 0/3 | 0.889 / 0.911 / 0.953 | 1.5 |
+
+**Skill use.** Haiku loaded skills before touching the data in all 12 runs, three or four
+skills each, through the Skill tool. Before the hint, it had done so in 1 of 12 runs.
+
+**Task 12 is the one change in pass counts, and the transcripts show why.**
+- **The two passing runs** (rounds 2 and 3) loaded `remote-sensing`. That skill explains the
+  Sentinel-2 reflectance offset for processing baseline 04.00 and later. Both runs applied
+  `(DN - 1000) / 10000`.
+- **The failing run** (round 1) loaded `sentinel2-indices` and not `remote-sensing`.
+  `sentinel2-indices` is a legacy stub that points to `remote-sensing`. The run didn't follow
+  the pointer, applied no offset, and missed the same 12 parks every earlier Haiku run missed.
+
+**The other tasks.**
+- **Task 21** closeness rose, but every run still missed 3 values.
+- **Task 08** stayed at zero. One run hit the 30-minute cap. Arm total: 111 minutes, against 76
+  without skills and 65 with them unnamed.
+- **The kill block** fired three times: twice on task 08 and once on task 12, all
+  `Stop-Process -Name python`.
+
+**Reading this.**
+- **Naming the skills changed behaviour.** Skill use went from 1 of 12 runs to 12 of 12.
+- **On one task, the right skill changed the result.** On task 12 the passes follow which skill
+  was loaded, not the hint alone.
+- **It doesn't rescue the hard tasks.** Task 08 and task 21 still fail.
+- **The hint is part of the treatment.** Text that tells an agent to load skills and follow them
+  may help by itself. This arm doesn't separate that from the skills' content; a hinted arm
+  without the plugin would.
+- **Size.** Three runs on four tasks, as before: an illustration, not a measurement.

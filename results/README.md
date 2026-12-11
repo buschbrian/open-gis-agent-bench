@@ -11,6 +11,7 @@ The full write-up, with what the results show and don't show, is in [RESULTS.md]
 | `older_models.csv` | Side experiments with older or smaller models |
 | `pilot_runs.csv` | Warm-up (task 00) runs used to check each product's setup |
 | `skills_ab.csv`, `skills_ab_grok.csv` | Side experiment: Haiku 4.5 and Grok 4.7 with and without TerraLab's geoai-skills |
+| `skills_ab_named.csv` | Follow-up: Haiku 4.5 with the skills and a prompt that names them |
 
 ## In short
 
@@ -28,4 +29,6 @@ A side experiment gave Haiku 4.5 and Grok 4.7 TerraLab's
 [geoai-skills](https://github.com/TerraLabAI/geoai-skills) on four tasks, three runs each.
 The skills changed no pass count: Haiku passed 1 of 12 runs with them and 1 of 12 without,
 and Grok passed 12 of 12 both ways. Haiku opened a skill in only one of its 12 runs with
-skills; Grok opened relevant ones in all 12.
+skills; Grok opened relevant ones in all 12. In a follow-up, a prompt that named the skills
+got Haiku to load them in all 12 runs, and it passed task 12 in 2 of 3. The two passing runs
+loaded the skill that covers the Sentinel-2 reflectance offset; the other tasks still failed.

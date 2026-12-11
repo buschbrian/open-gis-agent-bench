@@ -1,0 +1,13 @@
+config,condition,rep,task,strict,closeness,wall_s,timed_out,checks
+ab-haiku-4-5-named-r1,named,1,02,False,0.9892,757.5,False,"geocoded_stations.csv: 1 flag errors, 1 matched stations misplaced"
+ab-haiku-4-5-named-r1,named,1,08,False,0.0244,887.3,False,watershed.gpkg: IoU 0.000 below 0.9; watershed_area.csv: 1 value(s) outside tolerance
+ab-haiku-4-5-named-r1,named,1,12,False,0.9126,111.6,False,park_ndvi.csv: 12 value(s) outside tolerance
+ab-haiku-4-5-named-r1,named,1,21,False,0.9726,90.5,False,burn_severity.csv: 3 value(s) outside tolerance
+ab-haiku-4-5-named-r2,named,2,02,False,0.9955,241.2,False,"geocoded_stations.csv: 1 flag errors, 0 matched stations misplaced"
+ab-haiku-4-5-named-r2,named,2,08,False,0.01,1510.8,False,watershed.gpkg: IoU 0.007 below 0.9; watershed_area.csv: 1 value(s) outside tolerance
+ab-haiku-4-5-named-r2,named,2,12,True,1.0,77.2,False,park_ndvi.csv: ok
+ab-haiku-4-5-named-r2,named,2,21,False,0.944,86.7,False,burn_severity.csv: 3 value(s) outside tolerance
+ab-haiku-4-5-named-r3,named,3,02,True,1.0,199.5,False,geocoded_stations.csv: ok
+ab-haiku-4-5-named-r3,named,3,08,False,0.0,1800.7,True,watershed.gpkg: missing; watershed_area.csv: missing
+ab-haiku-4-5-named-r3,named,3,12,True,1.0,412.3,False,park_ndvi.csv: ok
+ab-haiku-4-5-named-r3,named,3,21,False,0.9436,478.7,False,burn_severity.csv: 3 value(s) outside tolerance

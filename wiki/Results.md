@@ -84,6 +84,23 @@ times each, with and without TerraLab's
 - **Pass counts didn't change.** A skill pack helps only if the agent uses it, and here the
   model that needed help mostly didn't.
 
+**Follow-up: naming the skills.** A third Haiku arm added one paragraph to every prompt. It
+named all 15 skills and told Haiku to load the ones that apply.
+
+| Haiku 4.5 arm | Strict passes | Runs that opened a skill | Total minutes |
+|---|---|---|---|
+| Skills loaded, not named | 1 of 12 | 1 of 12 | 65 |
+| Skills loaded and named | 3 of 12 | 12 of 12 | 111 |
+
+- **Naming them changed behaviour.** Haiku loaded three or four skills before starting, every
+  run.
+- **Task 12 is where it showed:** 0 of 3 became 2 of 3. Both passing runs loaded
+  remote-sensing, which explains the Sentinel-2 reflectance offset, and applied it. The run
+  that failed loaded a stub that points to remote-sensing, and didn't follow it.
+- **Tasks 08 and 21 still failed,** and task 02 stayed at 1 of 3.
+- **The prompt is part of the treatment.** This arm can't separate the instruction from the
+  skills' content. A hinted arm without the skills would.
+
 **Runner note:** on task 08, Haiku stopped every Python process on the machine, including
 the benchmark runner. Later runs block process-kill commands. Full details are in
 [RESULTS.md](https://github.com/buschbrian/open-gis-agent-bench/blob/main/results/RESULTS.md).
